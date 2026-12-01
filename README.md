@@ -48,6 +48,12 @@ Language- and framework-agnostic — the sharding, fan-out, and synthesis proces
 
 Write and edit code comments, doc comments, READMEs, and engineering docs in a plain engineer-to-engineer voice. The skill lists the AI speak to cut (personification, filler, grand framing, clipped aphorisms), keeps comments to what the code can't say, and gives READMEs a fixed shape: what it is, a working example, then only the sections a caller needs. Includes before/after examples and a checklist for de-slopping existing text.
 
+### [zsh-setup](./skills/zsh-setup/SKILL.md)
+
+Set up the same zsh environment on any Mac: a two-line Starship prompt with time, folder, repo, and git status, Up-arrow history search by prefix, Shift and Option+Shift text selection on the command line, autosuggestions, syntax highlighting, fzf, and zoxide. The skill writes a marked block at the end of `~/.zshrc` and replaces it on rerun, so it's safe to run again. It never reads the rest of the file, which often holds tokens.
+
+macOS with Homebrew only.
+
 ## Rules
 
 Workspace rules, grouped by stack. Full install notes and catalog: [rules/README.md](./rules/README.md).
