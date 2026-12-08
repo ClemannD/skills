@@ -62,6 +62,14 @@ macOS with Homebrew only.
 
 Workspace rules, grouped by stack. Full install notes and catalog: [rules/README.md](./rules/README.md).
 
+### General — [`rules/general/`](./rules/general/)
+
+Conventions for code in any language or stack.
+
+| Rule | Summary |
+| ---- | ------- |
+| [self-explanatory-code](./rules/general/self-explanatory-code.mdc) | Write code that explains itself with named steps and named rule data, so it needs few comments. |
+
 ### React — [`rules/react/`](./rules/react/)
 
 React and Next.js App Router UI conventions.
