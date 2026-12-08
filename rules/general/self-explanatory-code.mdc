@@ -1,0 +1,82 @@
+---
+description: Write code that explains itself through names and structure, so it needs few comments
+alwaysApply: true
+---
+
+# Write Code That Explains Itself
+
+When logic needs a comment to make sense, change the code until it doesn't. Names and structure
+explain *what* the code does. A comment says only *why*, and only when the code can't.
+
+## How
+
+- **The main function reads as one sentence.** Move each step into a function named for the
+  question it answers (`existingFolder`, `canUse`), so the loop says what it does: "take the first
+  recorded folder that exists and can be used".
+- **Make rules named data.** A list of conditions becomes named lists (`mustNotHold`,
+  `mustNotBeIn`) checked in one place. Adding a rule then means adding an entry, not another `if`.
+- **Choose argument names that read in order.** `isSameOrInside(folder, parent)` says which path
+  holds which. `isOrHolds(a, b)` makes the reader work it out.
+- **Return data in the order the caller needs.** If every caller reverses a list, have the source
+  return it newest first, and say so in its doc.
+- **Give a function one level of detail.** Don't mix filesystem calls, rule checks and the main
+  loop in one body.
+- **Keep comments for what the code can't say:** a reason from outside the code
+  (`// Shared by every workspace.`), a deliberate choice that looks wrong, or what `undefined`
+  means.
+
+## Don't
+
+```ts
+/**
+ * Returns the newest recorded checkout that still exists, so a re-clone wins over an older one.
+ * Skips the home folder, the workspace folder, any folder that holds either, anything in the
+ * workspace's `cache` folder, and the shared clones folder, which every workspace uses.
+ */
+async find(repoId: string): Promise<string | undefined> {
+  // ...realpath calls, two `if (... || ...) continue` blocks, stat, try/catch, all inline
+}
+```
+
+## Do
+
+```ts
+/** Returns the newest recorded checkout that still exists and can be used. */
+async find(repoId: string): Promise<string | undefined> {
+  const recorded = await this.records.newestFirst(repoId);
+  const limits = await this.checkoutLimits();
+  for (const recordedPath of recorded) {
+    const folder = await this.existingFolder(recordedPath);
+    if (folder !== undefined && this.canUse(folder, limits)) return folder;
+  }
+  return undefined;
+}
+
+private async checkoutLimits(): Promise<CheckoutLimits> {
+  const home = await realpath(this.homeFolder);
+  const workspace = await realpath(this.workspaceFolder);
+  return {
+    mustNotHold: [home, workspace],
+    mustNotBeIn: [
+      path.join(workspace, "cache"),
+      // Shared by every workspace.
+      await realpath(this.sharedClonesFolder),
+    ],
+  };
+}
+
+private canUse(folder: string, { mustNotHold, mustNotBeIn }: CheckoutLimits): boolean {
+  return (
+    !mustNotHold.some((kept) => this.isSameOrInside(kept, folder)) &&
+    !mustNotBeIn.some((excluded) => this.isSameOrInside(folder, excluded))
+  );
+}
+```
+
+## Why
+
+A comment that lists the rules goes stale when a rule changes, and the reader still has to check
+the code to trust it. Named steps and named data stay true, because they are the code.
+
+Use this for new code and code you are already changing. Don't refactor untouched code only to
+apply it.

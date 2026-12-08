@@ -32,10 +32,19 @@ These files are **not** installed by `npx skills add`. Skills and rules are sepa
 
 ```text
 rules/
+  general/        # Conventions for any language or stack
   react/          # React / Next.js UI conventions
 ```
 
 Future stacks (NestJS, Expo, …) can get their own folder next to `react/`.
+
+## General
+
+Rules for code in any language or stack. Copy from [`general/`](./general/).
+
+| File | Summary |
+| ---- | ------- |
+| [`self-explanatory-code.mdc`](./general/self-explanatory-code.mdc) | Write code that explains itself with named steps and named rule data, so it needs few comments. |
 
 ## React
 
