@@ -2,7 +2,7 @@ add_newline = true
 
 # Info line, then the input on its own line
 format = """
-$time$directory$git_branch$git_status$git_state$cmd_duration
+$time$directory$git_branch$git_status$git_state
 $character"""
 
 [time]
@@ -22,12 +22,20 @@ format = "on [$branch]($style) "
 style = "bold purple"
 
 [git_status]
-format = '([\[$all_status$ahead_behind\]]($style) )'
+# Words instead of symbols; each part shows only when its count is above zero.
+format = '([· $conflicted$staged$modified$renamed$deleted$untracked$stashed]($style))([· $ahead_behind]($style))'
 style = "yellow"
-
-[cmd_duration]
-min_time = 2000
-format = "took [$duration]($style) "
+conflicted = "[${count} conflicted](bold red) "
+staged = "${count} staged "
+modified = "${count} edited "
+renamed = "${count} renamed "
+deleted = "${count} deleted "
+untracked = "${count} new "
+stashed = "${count} stashed "
+ahead = "${count} to push "
+behind = "${count} to pull "
+diverged = "${ahead_count} to push ${behind_count} to pull "
+up_to_date = ""
 
 [character]
 success_symbol = "[❯](bold green)"
