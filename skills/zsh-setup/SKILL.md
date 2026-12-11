@@ -1,6 +1,6 @@
 ---
 name: zsh-setup
-description: Sets up Dylan's zsh environment on a Mac - a two-line Starship prompt (time, folder, repo, git status), up-arrow history search by prefix, Shift and Option+Shift text selection on the command line, autosuggestions, syntax highlighting, fzf, and zoxide. Use when asked to "set up my shell", "set up zsh", "install my prompt", or to bring a new machine's terminal in line with the others.
+description: Sets up Dylan's zsh environment on a Mac - a two-line Starship prompt (time, full path from ~ or /, repo, git status), up-arrow history search by prefix, Shift and Option+Shift text selection on the command line, autosuggestions, syntax highlighting, fzf, and zoxide. Use when asked to "set up my shell", "set up zsh", "install my prompt", or to bring a new machine's terminal in line with the others.
 ---
 
 # zsh setup
