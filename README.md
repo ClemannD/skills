@@ -58,6 +58,16 @@ Set up the same zsh environment on any Mac: a two-line Starship prompt with time
 
 macOS with Homebrew only.
 
+### [orchestrator-mode](./skills/orchestrator-mode/SKILL.md)
+
+Run a multi-PR effort as an orchestrator. The agent plans and checks the work, and subagents investigate and implement it. Every message ends with a status list of the PRs the effort owns, read from GitHub that turn:
+
+- each PR as a link, with its position in a stack;
+- draft or ready, and whether it is in the merge queue;
+- merge conflicts, checks, and review state.
+
+Written for Claude Code subagents and GitHub.
+
 ## Rules
 
 Workspace rules, grouped by stack. Full install notes and catalog: [rules/README.md](./rules/README.md).
