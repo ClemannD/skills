@@ -68,6 +68,17 @@ Run a multi-PR effort as an orchestrator. The agent plans and checks the work, a
 
 Written for Claude Code subagents and GitHub.
 
+### [agent-ready-codebase](./skills/agent-ready-codebase/SKILL.md)
+
+Set up a new or existing codebase so coding agents can ship correct changes without a person checking every attempt. The skill audits the repo, then works through the fixes as small PRs:
+
+- turns repeated corrections into APIs, types, lint rules, and CI gates, and deletes the prose they replace;
+- gives agents a command that runs the app, opens a given screen, and saves the result;
+- adds property or model tests where state is complicated, and breaks the code on purpose to prove each check works;
+- finishes by giving a fresh agent typical tasks, to see what it can't find.
+
+Language- and framework-agnostic, with worked examples from a production app.
+
 ## Rules
 
 Workspace rules, grouped by stack. Full install notes and catalog: [rules/README.md](./rules/README.md).
