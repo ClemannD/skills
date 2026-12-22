@@ -26,7 +26,17 @@ cp rules/react/*.mdc path/to/project/.agents/rules/
 
 Or copy individual files. Rule filenames are the identifiers — keep them.
 
-These files are **not** installed by `npx skills add`. Skills and rules are separate: skills go in `skills/<name>/SKILL.md`; rules go in `.cursor/rules/` or `.agents/rules/`.
+### Claude Code
+
+Claude Code reads `.md` rules from `.claude/rules/`, scoped with `paths` instead of `globs`. It ignores `.mdc` files, including through a symlink or an `@` import. After copying rules into `.agents/rules/`, generate the Claude versions:
+
+```bash
+node rules/sync-claude-rules.mjs path/to/project
+```
+
+Rules with `alwaysApply: true`, or with neither setting, load in every Claude session. Rules with only `globs` load when Claude reads a matching file. Commit both folders and edit only the `.mdc` files. To catch copies that drift, copy the script into the project and run it with `--check` in CI.
+
+These files are **not** installed by `npx skills add`. Skills and rules are separate: skills go in `skills/<name>/SKILL.md`; rules go in `.cursor/rules/`, `.agents/rules/`, or `.claude/rules/`.
 
 ## Layout
 

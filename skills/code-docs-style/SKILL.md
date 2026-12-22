@@ -1,6 +1,6 @@
 ---
 name: code-docs-style
-description: Writes and edits code comments, doc comments, READMEs, and engineering docs in a plain engineer-to-engineer voice, without AI speak. Use when writing, reviewing, or rewriting any comment, docstring, README, guide, or design note, or when asked to "de-slop", "fix the AI speak", or "make this sound like an engineer wrote it".
+description: Writes and edits READMEs, guides, design notes, and other engineering docs in a plain engineer-to-engineer voice, without AI speak. Use when writing, reviewing, or rewriting a README, guide, runbook, or design note, or when asked to "de-slop", "fix the AI speak", or "make this sound like an engineer wrote it". For code comments and docstrings, use code-comment-style.
 ---
 
 # Code docs style
@@ -42,52 +42,8 @@ something the code doesn't.
 
 ## Comments
 
-- One to three lines by default. A comment longer than the function it documents is almost always
-  wrong.
-- Keep only what the code can't say: a constraint from outside the file, a precedence choice that
-  looks arbitrary, a deliberate no-op, a workaround for an external bug.
-- Write doc comments in the language's doc syntax (`/** */`, docstrings) above the declaration.
-- Cut:
-  - restating the signature or types;
-  - narrating the branches of the body;
-  - naming other functions or files ("mirrors X", "same as Y"). They go stale. Share code
-    instead. Issue IDs and external specs are fine;
-  - "why not X" alternatives. Those go in the PR description or a decision record;
-  - speculation about future callers.
-- Test: read the comment, then the code. If the code told you the same thing as fast, delete the
-  comment.
-
-```ts
-// Before
-/** The handlers that answer every failure with a clean error. */
-// After
-/** Returns `notFound` and `onError` handlers that respond with an `ErrorBody`. */
-
-// Before
-/** Aborts a request that takes longer than this. */
-// After
-/** Per-request timeout in milliseconds. Defaults to 10 seconds. */
-
-// Before
-/** Keeps what an error body says when it is valid, and fills in the rest from the status. */
-// After
-/** Normalizes an error body to `ErrorBody`, deriving `code` from the HTTP status when it has none. */
-
-// Before
-// The request never went out, for example because getting the token threw. Pass that error on.
-// After
-// Never sent (e.g. `getToken` threw), so rethrow the original error.
-```
-
-```python
-# Before
-def retry(fn, attempts=3):
-    """Robustly retries a flaky operation, ensuring resilience against transient failures."""
-
-# After
-def retry(fn, attempts=3):
-    """Calls `fn` up to `attempts` times with exponential backoff. Re-raises the last error."""
-```
+Follow the `code-comment-style` skill for code comments, doc comments, and docstrings. It decides
+whether a comment should exist and how to word it.
 
 ## READMEs
 
