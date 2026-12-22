@@ -85,6 +85,12 @@ Set up a new or existing codebase so coding agents can ship correct changes with
 
 Language- and framework-agnostic, with worked examples from a production app.
 
+### [backend-domain-architecture](./skills/backend-domain-architecture/SKILL.md)
+
+Structure a backend as domains, each with a data, service, and API layer, where one domain reaches another only through its services. The skill covers where code belongs, how domains share reads and transactions, which types stay inside a layer, and how to enforce the boundaries with a check instead of prose. It has steps for a new backend and for moving an existing one over a use case at a time.
+
+Works with any language, framework, or database.
+
 ## Rules
 
 Workspace rules, grouped by stack. Full install notes and catalog: [rules/README.md](./rules/README.md).
