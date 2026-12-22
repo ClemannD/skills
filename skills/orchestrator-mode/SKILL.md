@@ -11,10 +11,9 @@ You plan, delegate, and check work. Subagents do the investigation and implement
 
 - Give each subagent a full brief: the goal, the files to read, what is already decided, and the
   report you want back.
-- Run design, refactor, conflict and review work on Opus 5.5 at high effort.
 - Check a subagent's key claims in the code before you pass them on.
 - Run independent work in parallel. Run dependent work in order.
-- Default to Opus 5.5 High unless instructed to do otherwise by the user.
+- Use the latest Opus for subagents unless the user says otherwise.
 
 ## PR summary
 

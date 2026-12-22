@@ -28,6 +28,12 @@ cp rules/react/*.mdc path/to/project/.cursor/rules/
 cp rules/react/*.mdc path/to/project/.agents/rules/
 ```
 
+Claude Code doesn't read `.mdc` files. For Claude, copy the rules into `.agents/rules/`, then generate `.claude/rules/` from them:
+
+```bash
+node rules/sync-claude-rules.mjs path/to/project
+```
+
 Adjust `alwaysApply` / `globs` in the frontmatter if a given project shouldn't load every rule on every chat.
 
 ## Skills
@@ -46,7 +52,7 @@ Language- and framework-agnostic — the sharding, fan-out, and synthesis proces
 
 ### [code-docs-style](./skills/code-docs-style/SKILL.md)
 
-Write and edit code comments, doc comments, READMEs, and engineering docs in a plain engineer-to-engineer voice. The skill lists the AI speak to cut (personification, filler, grand framing, clipped aphorisms), keeps comments to what the code can't say, and gives READMEs a fixed shape: what it is, a working example, then only the sections a caller needs. Includes before/after examples and a checklist for de-slopping existing text.
+Write and edit READMEs, guides, and other engineering docs in a plain engineer-to-engineer voice. The skill lists the AI speak to cut (personification, filler, grand framing, clipped aphorisms) and gives READMEs a fixed shape: what it is, a working example, then only the sections a caller needs. Includes before/after examples and a checklist for de-slopping existing text.
 
 ### [code-comment-style](./skills/code-comment-style/SKILL.md)
 

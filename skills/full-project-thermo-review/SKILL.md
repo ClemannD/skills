@@ -1,6 +1,7 @@
 ---
 name: full-project-thermo-review
-description: Run a thermo-nuclear-grade code quality audit across an entire codebase (not just a diff) by sharding it into domain-scoped chunks and fanning out one parallel sub-agent per shard, each applying the thermo-nuclear-code-quality-review standard. Output is one ticket-ready file per finding (not one file per shard), with real functional bugs split into their own `bugs/` folder, plus an overview that ends by offering to file the findings as tickets in Linear/Jira/GitHub Issues/etc. Use when the user asks for a "full project thermo review", "thermonuclear review of the whole codebase/repo", "audit the whole codebase for code quality", or wants a repo-wide maintainability audit broken into parallel chunks rather than a single-pass review of one diff. Portable — copy this skill folder into any repo; it adapts to whatever codebase it's run in.
+description: Audits a whole codebase for code quality by splitting it into shards, reviewing each with a parallel sub-agent against the thermo-nuclear-code-quality-review standard, and writing one ticket-ready file per finding. Use when the user asks for a "full project thermo review" or a "thermonuclear review of the whole codebase".
+disable-model-invocation: true
 ---
 
 # Full-Project Thermo Review
@@ -13,7 +14,7 @@ Do not use this for reviewing a single PR or branch diff — hand that straight 
 
 The rules you apply in every shard come from `thermo-nuclear-code-quality-review`, not from this file. Find it in this order:
 
-1. **Local first.** Check this repo's skill locations for an already-installed copy (naming and directory may vary by tool: `.agents/skills/thermo-nuclear-code-quality-review/SKILL.md`, `.claude/skills/...`, `.cursor/skills/...`, `.codex/skills/...`). If present, read it directly.
+1. **Local first.** Look for an installed copy at `skills/thermo-nuclear-code-quality-review/SKILL.md` under `.agents/`, `.claude/`, `.cursor/` or `.codex/`, first in this repo and then in the user's home folder. If present, read it directly.
 2. **Remote fallback.** If no local copy exists, fetch the canonical source: `https://github.com/cursor/plugins/blob/main/thermos/skills/thermo-nuclear-code-quality-review/SKILL.md` (raw content — via `gh api repos/cursor/plugins/contents/thermos/skills/thermo-nuclear-code-quality-review/SKILL.md --jq '.content' | base64 -d`, or a web fetch of the raw file).
 3. **Cache it once.** Save the resolved standard to a single scratch file for this run. Every sub-agent should `Read` that same file rather than each re-fetching it — cheaper, and guarantees every shard is judged against identical rules.
 
